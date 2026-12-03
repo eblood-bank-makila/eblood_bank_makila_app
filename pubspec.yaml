@@ -20,7 +20,8 @@ dependencies:
   http: ^1.5.0
   http_parser: ^4.0.2
   dio: ^5.4.1
-  device_info_plus: ^9.1.2
+  # lokotro_pay 4.x needs 12.2 or later; 12.4 and later need Xcode 26.1 to build for iOS.
+  device_info_plus: '>=12.2.0 <12.4.0'
   flutter_dotenv: ^6.0.1
   flutter_spinkit: ^5.2.1
   flutter_launcher_icons: ^0.14.4
@@ -77,7 +78,7 @@ dependencies:
   web_socket_channel: ^3.0.3
   freezed_annotation: ^2.4.1
   json_annotation: ^4.8.1
-  lokotro_pay: ^3.5.2
+  lokotro_pay: ^4.1.2
   font_awesome_flutter: ^11.0.0
   flutter_ringtone_player: ^4.0.0+4
   google_maps_flutter: ^2.18.1

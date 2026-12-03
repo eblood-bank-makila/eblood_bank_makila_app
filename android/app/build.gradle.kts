@@ -53,10 +53,6 @@ android {
         isCoreLibraryDesugaringEnabled = true
     }
 
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_11.toString()
-    }
-
     defaultConfig {
         applicationId = "com.ebloodbank.makila.grpe.apps.eblood_bank_mak_app"
         minSdk = flutter.minSdkVersion
@@ -100,6 +96,12 @@ android {
                 file("proguard-rules.pro")
             )
         }
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11
     }
 }
 

@@ -357,10 +357,10 @@ packages:
     dependency: "direct main"
     description:
       name: device_info_plus
-      sha256: "77f757b789ff68e4eaf9c56d1752309bd9f7ad557cb105b938a7f8eb89e59110"
+      sha256: "4df8babf73058181227e18b08e6ea3520cf5fc5d796888d33b7cb0f33f984b7c"
       url: "https://pub.dev"
     source: hosted
-    version: "9.1.2"
+    version: "12.3.0"
   device_info_plus_platform_interface:
     dependency: transitive
     description:
@@ -1273,10 +1273,10 @@ packages:
     dependency: "direct main"
     description:
       name: lokotro_pay
-      sha256: f498895043b6a2e6d9522c89c7bd8d29030aa04602ce5eee6d8f2db846f6a557
+      sha256: "7d4f5567863e2d6554a4c50527ca9bb6f39fcd22f16b2db82ca3be06ddda475a"
       url: "https://pub.dev"
     source: hosted
-    version: "3.5.2"
+    version: "4.1.2"
   lottie:
     dependency: "direct main"
     description:
@@ -1465,34 +1465,34 @@ packages:
     dependency: transitive
     description:
       name: pay
-      sha256: ad904db0e06848cade6990a3ce1e10e921ae48f7ee06447873e07b9688ac1fc5
+      sha256: "1444be2a1a4f2a51275fa243f4b41da77511f3d60fbb7b4e6c3a38131fa350ea"
       url: "https://pub.dev"
     source: hosted
-    version: "2.0.0"
+    version: "4.0.1"
   pay_android:
     dependency: transitive
     description:
       name: pay_android
-      sha256: aa46cd0ece1807d3fa293113fdb84afb5fc4b6ed60cf09a4886b753acb300859
+      sha256: ec0f576e98548ba4c00585bf62f5e76dbccac4b04788168239dfe0c066ed37f3
       url: "https://pub.dev"
     source: hosted
-    version: "2.0.0"
+    version: "4.0.1"
   pay_ios:
     dependency: transitive
     description:
       name: pay_ios
-      sha256: "75ccb285d03f22b136c58ab8e8e0c4b614ee52a8b67e6ccfb680d4d8c04a70f6"
+      sha256: "08ede946dbd585e8f8ad956fd003e711c0033c6471345ea4d66ca926d19a9176"
       url: "https://pub.dev"
     source: hosted
-    version: "1.0.11"
+    version: "1.3.0"
   pay_platform_interface:
     dependency: transitive
     description:
       name: pay_platform_interface
-      sha256: "26a379e33c46508987c7afee8cde6f4aca5b5ab0afc697c27efbd33a9c2ea82a"
+      sha256: "39a9f5fa4bafc59ce103bd5e84a6362113c6e58c361aed8dde9494b182fac400"
       url: "https://pub.dev"
     source: hosted
-    version: "1.0.4"
+    version: "2.0.0"
   pdf:
     dependency: "direct main"
     description:
@@ -2230,10 +2230,10 @@ packages:
     dependency: transitive
     description:
       name: win32_registry
-      sha256: "21ec76dfc731550fd3e2ce7a33a9ea90b828fdf19a5c3bcf556fa992cfa99852"
+      sha256: "6f1b564492d0147b330dd794fee8f512cec4977957f310f9951b5f9d83618dae"
       url: "https://pub.dev"
     source: hosted
-    version: "1.1.5"
+    version: "2.1.0"
   wkt_parser:
     dependency: transitive
     description:
@@ -2267,5 +2267,5 @@ packages:
     source: hosted
     version: "3.1.3"
 sdks:
-  dart: ">=3.11.0 <4.0.0"
-  flutter: ">=3.41.0"
+  dart: ">=3.12.0 <4.0.0"
+  flutter: ">=3.44.0"

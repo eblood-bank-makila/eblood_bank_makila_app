@@ -660,7 +660,8 @@ class _OrderDetailsCard extends StatelessWidget {
           const SizedBox(height: 8),
           _DetailRow(
             label: 'order_id'.tr.isEmpty ? 'Order ID' : 'order_id'.tr,
-            value: state.paymentResult?.transactionId ?? '--',
+            // eBlood's own payment reference; the gateway transaction id is a token for code only.
+            value: state.paymentResult?.requestIdentifier ?? '--',
           ),
         ],
       ),

@@ -237,8 +237,8 @@ class _PaymentStatusPageState extends ConsumerState<PaymentStatusPage>
     // currency, gateway_transaction_id, customer_reference,
     // is_terminal}. Legacy onafriq fields (onafriq_transaction_ref,
     // onafriq_error_messages, blood_request_identifier) are gone — the
-    // success ref is the gateway_transaction_id when present, falling
-    // back to the customer_reference.
+    // reference shown is the customer_reference; the gateway_transaction_id
+    // is a token for code only and never goes on a screen.
     String? status;
     String? failureReason;
     String? bloodRequestId;
@@ -269,9 +269,7 @@ class _PaymentStatusPageState extends ConsumerState<PaymentStatusPage>
     systemIdentifier = data['customer_reference']?.toString()
         ?? data['blood_request_identifier']?.toString();
 
-    successRef = data['gateway_transaction_id']?.toString()
-        ?? data['onafriq_transaction_ref']?.toString()
-        ?? systemIdentifier;
+    successRef = systemIdentifier;
     failureRef = systemIdentifier;
 
     final em = data['error_messages'] ?? data['onafriq_error_messages'];

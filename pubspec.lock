@@ -1273,10 +1273,10 @@ packages:
     dependency: "direct main"
     description:
       name: lokotro_pay
-      sha256: "7d4f5567863e2d6554a4c50527ca9bb6f39fcd22f16b2db82ca3be06ddda475a"
+      sha256: a2dc9da7961a3ee5928f965a762b709f9c910169d25a4ea398e164c91ac31aa9
       url: "https://pub.dev"
     source: hosted
-    version: "4.1.2"
+    version: "4.2.0"
   lottie:
     dependency: "direct main"
     description:

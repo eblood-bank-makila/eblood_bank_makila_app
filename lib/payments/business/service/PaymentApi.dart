@@ -331,11 +331,6 @@ class PaymentApi {
       appKey: data['app_key']?.toString() ?? '',
       isProduction: data['is_production'] == true,
       notifyUrlAbsolute: data['notify_url']?.toString() ?? '',
-      userInfo: data['user_info']?.toString() ?? 'full',
-      paymentMethodInfo: data['payment_method_info']?.toString() ?? 'full',
-      feeCoveredBy: data['fee_covered_by']?.toString() ?? 'buyer',
-      deliveryBehaviour:
-          data['delivery_behaviour']?.toString() ?? 'direct_delivery',
       firstName: data['first_name']?.toString(),
       lastName: data['last_name']?.toString(),
       phoneNumber: data['phone_number']?.toString(),
@@ -574,12 +569,6 @@ class PaymentInitiateResult {
   final bool isProduction;
   final String notifyUrlAbsolute;
 
-  // LokotroPaymentBody flags
-  final String userInfo;
-  final String paymentMethodInfo;
-  final String feeCoveredBy;
-  final String deliveryBehaviour;
-
   // Prefilled buyer info
   final String? firstName;
   final String? lastName;
@@ -601,10 +590,6 @@ class PaymentInitiateResult {
     this.appKey = '',
     this.isProduction = false,
     this.notifyUrlAbsolute = '',
-    this.userInfo = 'full',
-    this.paymentMethodInfo = 'full',
-    this.feeCoveredBy = 'buyer',
-    this.deliveryBehaviour = 'direct_delivery',
     this.firstName,
     this.lastName,
     this.phoneNumber,
@@ -622,10 +607,6 @@ class PaymentInitiateResult {
     required String appKey,
     required bool isProduction,
     required String notifyUrlAbsolute,
-    String userInfo = 'full',
-    String paymentMethodInfo = 'full',
-    String feeCoveredBy = 'buyer',
-    String deliveryBehaviour = 'direct_delivery',
     String? firstName,
     String? lastName,
     String? phoneNumber,
@@ -643,10 +624,6 @@ class PaymentInitiateResult {
         appKey: appKey,
         isProduction: isProduction,
         notifyUrlAbsolute: notifyUrlAbsolute,
-        userInfo: userInfo,
-        paymentMethodInfo: paymentMethodInfo,
-        feeCoveredBy: feeCoveredBy,
-        deliveryBehaviour: deliveryBehaviour,
         firstName: firstName,
         lastName: lastName,
         phoneNumber: phoneNumber,

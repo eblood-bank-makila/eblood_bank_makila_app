@@ -52,37 +52,54 @@ class LokotroPayCheckoutService {
           acceptLanguage ?? Localizations.localeOf(context).languageCode,
     );
 
-    final paymentBody = LokotroPaymentBody(
+    return _push(
+      context,
+      configs: configs,
+      paymentBody: paymentBody(
+        initiate,
+        paymentMethod: paymentMethod,
+        phoneNumberOverride: phoneNumberOverride,
+        mobileMoneyPhoneNumber: mobileMoneyPhoneNumber,
+      ),
+      title: title,
+      fallbackCustomerReference: initiate.customerReference!,
+    );
+  }
+
+  /// The v2 body (gateway 1.4.0). With the payer's phone and the typed
+  /// mobile money number the checkout skips its forms and sends the request
+  /// at once; card opens the hosted card page. The fee payer is bound when
+  /// the backend mints the session.
+  static LokotroPaymentBody paymentBody(
+    PaymentInitiateResult initiate, {
+    required String paymentMethod,
+    String? phoneNumberOverride,
+    String? mobileMoneyPhoneNumber,
+  }) {
+    final currency = (initiate.currency ?? 'usd').toLowerCase();
+    return LokotroPaymentBody(
       customerReference: initiate.customerReference!,
       amount: (initiate.amountCents / 100.0).toStringAsFixed(2),
-      currency: (initiate.currency ?? 'usd').toLowerCase(),
+      currency: currency,
       // eBlood already converted the amount into the buyer's chosen currency;
       // naming it here stops the gateway converting again to the method's default.
-      transactionalCurrency: (initiate.currency ?? 'usd').toLowerCase(),
-      paymentMethod: paymentMethod,
-      userInfo: initiate.userInfo,
-      paymentMethodInfo: initiate.paymentMethodInfo,
-      feeCoveredBy: initiate.feeCoveredBy,
-      deliveryBehaviour: initiate.deliveryBehaviour,
+      transactionalCurrency: currency,
+      paymentMethods: [paymentMethod],
+      payer: LokotroPayer(
+        firstName: initiate.firstName,
+        lastName: initiate.lastName,
+        phoneNumber: phoneNumberOverride ?? initiate.phoneNumber,
+        email: initiate.email,
+      ),
+      prefill: LokotroPrefill(
+        mobileMoneyPhoneNumber: paymentMethod == 'mobile_money' ? mobileMoneyPhoneNumber : null,
+      ),
       notifyUrl: initiate.notifyUrlAbsolute,
-      firstName: initiate.firstName,
-      lastName: initiate.lastName,
-      phoneNumber: phoneNumberOverride ?? initiate.phoneNumber,
-      email: initiate.email,
-      mobileMoneyPhoneNumber: mobileMoneyPhoneNumber,
       merchant: LokotroMerchantInfo(
         name: initiate.merchantName,
         logo: initiate.merchantLogo,
         url: initiate.merchantUrl,
       ),
-    );
-
-    return _push(
-      context,
-      configs: configs,
-      paymentBody: paymentBody,
-      title: title,
-      fallbackCustomerReference: initiate.customerReference!,
     );
   }
 

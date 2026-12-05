@@ -78,7 +78,7 @@ dependencies:
   web_socket_channel: ^3.0.3
   freezed_annotation: ^2.4.1
   json_annotation: ^4.8.1
-  lokotro_pay: ^4.1.2
+  lokotro_pay: ^4.2.0
   font_awesome_flutter: ^11.0.0
   flutter_ringtone_player: ^4.0.0+4
   google_maps_flutter: ^2.18.1

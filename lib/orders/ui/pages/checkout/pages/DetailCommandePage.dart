@@ -1188,7 +1188,8 @@ class _DetailCommandePageState extends ConsumerState<DetailCommandePage> {
         final outcome = await LokotroPayCheckoutService.launchFromInitiate(
           context,
           initiate: initiate,
-          paymentMethod: 'wallet',
+          // The sheet asks for a Mobile Money number ('wallet' made /collect refuse the body).
+          paymentMethod: 'mobile_money',
           phoneNumberOverride: phoneNumber,
           mobileMoneyPhoneNumber: phoneNumber,
           title: 'Paiement eblood',
